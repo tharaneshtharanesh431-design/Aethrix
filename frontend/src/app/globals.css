@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #030612;
+  --foreground: #f8fafc;
+  --card: #070d1f;
+  --card-foreground: #f8fafc;
+  --popover: #081026;
+  --popover-foreground: #f8fafc;
+  --primary: #bfd8ff;
+  --primary-foreground: #050a18;
+  --secondary: #0b142c;
+  --secondary-foreground: #e2ecff;
+  --muted: #0b1328;
+  --muted-foreground: #95a6c4;
+  --accent: #101e42;
+  --accent-foreground: #dbeafe;
+  --border: rgba(132, 174, 255, 0.14);
+  --input: rgba(132, 174, 255, 0.18);
+  --ring: rgba(124, 176, 255, 0.55);
+
+  /* ARGYRON Atmospheric Design Tokens */
+  --argyron-void: #030612;
+  --argyron-abyss: #050a18;
+  --argyron-navy: #081129;
+  --argyron-atmosphere: #0d1d4a;
+  --argyron-ice: #eef5ff;
+  --argyron-periwinkle: #a9cbff;
+  --argyron-electric: #5e97ff;
+  --argyron-cobalt: #2f6ae8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #030612;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #030612;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(116, 168, 255, 0.28);
+    color: #f8fafc;
+  }
+}
+
+/* Display typography & reference gradient text treatments */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.argyron-gradient-text {
+  background: linear-gradient(180deg, #eff6ff 0%, #b4d2ff 48%, #6c9eff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.argyron-ice-text {
+  background: linear-gradient(135deg, #ffffff 0%, #c8e0ff 55%, #84b3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary CTA button gradient matching reference "Get Started" */
+.argyron-cta-primary {
+  background: linear-gradient(180deg, #f3f8ff 0%, #cde1ff 52%, #9ac0ff 100%);
+  color: #050a18;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 0 28px rgba(116, 168, 255, 0.34),
+    0 10px 28px -10px rgba(64, 130, 255, 0.55);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.argyron-cta-primary:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset,
+    0 0 38px rgba(132, 182, 255, 0.52),
+    0 14px 32px -10px rgba(72, 138, 255, 0.65);
+}
+
+.argyron-cta-primary:active {
+  transform: translateY(0);
+}
+
+/* Glass panel surfaces matching reference dark navy + fine hairline edge */
+.argyron-glass-panel {
+  background: linear-gradient(180deg, rgba(11, 20, 44, 0.78) 0%, rgba(5, 10, 24, 0.92) 100%);
+  border: 1px solid rgba(136, 178, 255, 0.16);
+  box-shadow:
+    0 1px 0 rgba(200, 224, 255, 0.08) inset,
+    0 24px 70px -24px rgba(0, 0, 0, 0.85),
+    0 0 60px -28px rgba(75, 131, 242, 0.25);
+  backdrop-filter: blur(18px);
+  transition:
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.argyron-glass-panel:hover {
+  border-color: rgba(164, 204, 255, 0.3);
+  box-shadow:
+    0 1px 0 rgba(220, 236, 255, 0.14) inset,
+    0 28px 74px -22px rgba(0, 0, 0, 0.9),
+    0 0 68px -22px rgba(94, 151, 255, 0.34);
+}
+
+.argyron-glass-pill {
+  background: linear-gradient(180deg, rgba(16, 28, 60, 0.68) 0%, rgba(9, 16, 36, 0.76) 100%);
+  border: 1px solid rgba(145, 186, 255, 0.22);
+  box-shadow:
+    0 1px 0 rgba(215, 234, 255, 0.14) inset,
+    0 8px 24px -10px rgba(5, 10, 24, 0.85),
+    0 0 24px -6px rgba(94, 151, 255, 0.28);
+  backdrop-filter: blur(14px);
+}
+
+/* Subtle vertical architectural light bands visible in upper reference sky */
+.argyron-vertical-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(130, 172, 255, 0.03) 0px,
+    rgba(130, 172, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 72px
+  );
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 25%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+}
+
+/* Subtle hairline telemetry grid */
+.argyron-grid-subtle {
+  background-image:
+    linear-gradient(rgba(130, 172, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 172, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Keyframes for gentle atmospheric particle drift and scan sweep */
+@keyframes argyron-float {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-10px) translateX(4px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes argyron-pulse-slow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes argyron-sheen-glide {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  82% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-argyron-float {
+  animation: argyron-float 7s ease-in-out infinite;
+}
+
+.animate-argyron-pulse {
+  animation: argyron-pulse-slow 5.5s ease-in-out infinite;
+}
+
+.animate-argyron-sheen {
+  animation: argyron-sheen-glide 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-argyron-float,
+  .animate-argyron-pulse,
+  .animate-argyron-sheen {
+    animation: none !important;
+  }
+}
+
+/* Dark enterprise React Flow (@xyflow/react) surface harmonization */
+.argyron-flow .react-flow__controls {
+  background: rgba(6, 13, 30, 0.92);
+  border: 1px solid rgba(132, 179, 255, 0.22);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.argyron-flow .react-flow__controls-button {
+  background: transparent;
+  border-bottom: 1px solid rgba(132, 179, 255, 0.14);
+  color: #a9cbff;
+  fill: #a9cbff;
+}
+
+.argyron-flow .react-flow__controls-button:hover {
+  background: rgba(37, 99, 235, 0.24);
+  color: #ffffff;
+  fill: #ffffff;
+}
+
+.argyron-flow .react-flow__minimap {
+  background: rgba(5, 10, 24, 0.9);
+  border: 1px solid rgba(132, 179, 255, 0.2);
+  border-radius: 0.75rem;
+}
+
+.argyron-flow .react-flow__attribution {
+  display: none;
+}

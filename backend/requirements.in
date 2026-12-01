@@ -1,0 +1,51 @@
+# AXIOMA Backend Direct Dependencies
+# Managed with Python venv + pip; frozen lockfile stored in requirements.txt
+
+# Web & API Framework
+fastapi>=0.165.0,<1.0.0
+uvicorn[standard]>=0.55.0,<1.0.0
+pydantic>=2.14.4,<3.0.0
+pydantic-settings>=2.16.3,<3.0.0
+email-validator>=2.4.0,<3.0.0
+python-multipart>=0.0.18
+sse-starlette>=3.7.1,<4.0.0
+httpx>=0.29.0,<1.0.0
+
+# Database, Migrations & Caching
+sqlalchemy[asyncio]>=2.1.9,<3.0.0
+alembic>=1.20.1,<2.0.0
+psycopg[binary]>=3.3.9,<4.0.0
+asyncpg>=0.32.0,<1.0.0
+pgvector>=0.5.1,<1.0.0
+redis>=8.2.0,<9.0.0
+celery[redis]>=5.7.0,<6.0.0
+
+# AI, RAG & Machine Learning
+google-genai>=3.6.1,<4.0.0
+langgraph>=1.2.24,<2.0.0
+langchain-google-genai>=4.5.3,<5.0.0
+scikit-learn>=1.9.1,<2.0.0
+pandas>=3.1.1,<4.0.0
+numpy>=2.5.5,<3.0.0
+mlflow>=3.18.0,<4.0.0
+
+# AWS SDK & Authentication / Security
+boto3>=1.44.13,<2.0.0
+PyJWT[crypto]>=2.15.1,<3.0.0
+cryptography>=50.0.2,<51.0.0
+argon2-cffi>=25.1.0,<26.0.0
+
+# Monitoring & Observability
+opentelemetry-api>=1.45.2,<2.0.0
+opentelemetry-sdk>=1.45.2,<2.0.0
+opentelemetry-exporter-otlp>=1.45.2,<2.0.0
+opentelemetry-instrumentation-fastapi>=0.66b2
+opentelemetry-instrumentation-sqlalchemy>=0.66b2
+opentelemetry-instrumentation-httpx>=0.66b2
+opentelemetry-instrumentation-celery>=0.66b2
+prometheus-client>=0.26.0,<1.0.0
+sentry-sdk>=3.0.1,<4.0.0
+
+# Testing
+pytest>=9.2.0,<10.0.0
+pytest-asyncio>=1.5.0,<2.0.0

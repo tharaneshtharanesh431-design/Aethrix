@@ -1,0 +1,78 @@
+name: axioma
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: axioma-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-axioma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_local_only}
+      POSTGRES_DB: ${POSTGRES_DB:-axioma}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - axioma_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-axioma} -d ${POSTGRES_DB:-axioma}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: axioma-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - axioma_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    container_name: axioma-prometheus
+    profiles: ["observability"]
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - axioma_prometheus_data:/prometheus
+
+  loki:
+    image: grafana/loki:3.4.2
+    container_name: axioma-loki
+    profiles: ["observability"]
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    volumes:
+      - axioma_loki_data:/loki
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: axioma-grafana
+    profiles: ["observability"]
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-changeme_local_only}
+    volumes:
+      - axioma_grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+
+volumes:
+  axioma_pg_data:
+  axioma_redis_data:
+  axioma_prometheus_data:
+  axioma_loki_data:
+  axioma_grafana_data:
